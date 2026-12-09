@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Okno 10 · QR k vytištění</title>
+<style>
+  @page{size:A4 portrait;margin:0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#ddd}
+  .sheet{width:210mm;height:297mm;margin:0 auto;background:#174a37;padding:14mm;display:flex}
+  .card{flex:1;background:#fffaf0;border:3mm solid #e8b64c;border-radius:10mm;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:12mm;color:#22303a}
+  .badge{background:#b3261e;color:#fff;font-weight:800;border-radius:999px;padding:3mm 9mm;font-size:16pt}
+  h1{font-size:44pt;color:#1f5f45;margin:10mm 0 4mm}
+  p{font-size:20pt;margin:0 0 10mm}
+  img{width:120mm;height:120mm;image-rendering:pixelated}
+  .tree{font-size:30pt;margin-top:8mm}
+  @media print{body{background:none}.sheet{margin:0}}
+</style>
+</head>
+<body>
+<div class="sheet"><div class="card">
+  <span class="badge">🎄 10. prosince · okno č. 10</span>
+  <h1>Vánoční hádanka</h1>
+  <p>Naskenuj mobilem a uhodni písmenko do tajenky!</p>
+  <img src="qr/qr-hadanka-okno-10.svg" alt="QR kód s odkazem na vánoční hádanku">
+  <div class="tree">⭐ 🎁 ❄️</div>
+</div></div>
+</body>
+</html>
