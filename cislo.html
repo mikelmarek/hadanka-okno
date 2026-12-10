@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Okno 10 · čísla 1 a 0 k vytištění</title>
+<style>
+  @page{size:A4 portrait;margin:0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#ddd}
+  .sheet{position:relative;width:210mm;height:297mm;margin:0 auto;background:#174a37;padding:12mm;display:flex;
+    page-break-after:always;break-after:page;overflow:hidden}
+  .sheet:last-child{page-break-after:auto;break-after:auto}
+  .card{position:relative;flex:1;background:#fffaf0;border:3mm solid #e8b64c;border-radius:10mm;
+    display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .digit{font:900 238mm/1 "Arial Black","Helvetica Neue",Arial,sans-serif;color:#b3261e;
+    -webkit-text-stroke:2.6mm #1f5f45;paint-order:stroke fill;letter-spacing:0;
+    text-shadow:3mm 3mm 0 #e8b64c;margin-top:-8mm}
+  .flake,.star,.ball{position:absolute}
+  .flake{color:#9cc7d8}
+  .star{color:#e8b64c}
+  .garland{position:absolute;left:-2mm;right:-2mm;top:-1mm;height:24mm}
+  .snow{position:absolute;left:0;right:0;bottom:0;height:28mm}
+</style>
+</head>
+<body>
+<!-- Dvě stránky A4: „1“ a „0“ = okno č. 10. Tisk z Chromu: bez okrajů, s grafikou pozadí. -->
+<template id="deco">
+  <svg class="garland" viewBox="0 0 180 24" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 4 Q22.5 20 45 4 T90 4 T135 4 T180 4" fill="none" stroke="#1f5f45" stroke-width="2.4"/>
+    <g>
+      <circle cx="22.5" cy="13" r="3.6" fill="#b3261e"/><circle cx="67.5" cy="13" r="3.6" fill="#e8b64c"/>
+      <circle cx="112.5" cy="13" r="3.6" fill="#b3261e"/><circle cx="157.5" cy="13" r="3.6" fill="#e8b64c"/>
+    </g>
+  </svg>
+  <svg class="snow" viewBox="0 0 180 28" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 14 Q20 4 40 12 T80 10 T120 13 T160 8 T180 12 V28 H0Z" fill="#e6f1f5"/>
+  </svg>
+</template>
+<div class="sheet"><div class="card" data-digit="1"><span class="digit">1</span></div></div>
+<div class="sheet"><div class="card" data-digit="0"><span class="digit">0</span></div></div>
+<script>
+const flake = s => `<svg width="${s}mm" height="${s}mm" viewBox="-12 -12 24 24"><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<g transform="rotate(${a})"><path d="M0-10V10M-3-7L0-4 3-7M-3 7L0 4 3 7"/></g>`).join('')}</g></svg>`;
+const star = s => `<svg width="${s}mm" height="${s}mm" viewBox="-12 -12 24 24"><path fill="currentColor" d="M0-11 3.2-3.5 11.3-3.4 5-1.6 7 7.6 0 3 -7 7.6 -5-1.6 -11.3-3.4 -3.2-3.5Z"/></svg>`;
+const spots = [[ 'flake',10,30,16],[ 'star',148,34,13],[ 'flake',150,210,14],[ 'star',12,226,12]];
+document.querySelectorAll('.card').forEach(card => {
+  card.prepend(document.getElementById('deco').content.cloneNode(true));
+  for (const [k,x,y,s] of spots) {
+    const el = document.createElement('span'); el.className = k;
+    el.style.left = x + 'mm'; el.style.top = y + 'mm'; el.innerHTML = (k==='flake'?flake:star)(s);
+    card.append(el);
+  }
+});
+</script>
+</body>
+</html>
